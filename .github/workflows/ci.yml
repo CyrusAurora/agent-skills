@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        python: ["3.10", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install pyyaml
+      - name: Skill metadata and marketplace
+        run: python scripts/check_skills.py
+      - name: ai-native-reinvention
+        run: python skills/ai-native-reinvention/scripts/validate_skill.py skills/ai-native-reinvention
+      - name: any2html
+        run: python -m unittest discover -s skills/any2html/scripts -p 'test_*.py' -v
+      - name: ticket-analysis-reporting
+        run: python -m unittest discover -s skills/ticket-analysis-reporting/scripts -p 'test_*.py' -v

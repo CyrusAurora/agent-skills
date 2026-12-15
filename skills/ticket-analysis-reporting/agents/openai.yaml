@@ -1,0 +1,6 @@
+interface:
+  display_name: "Ticket Analysis Reporting"
+  short_description: "Analyze ticket exports from any helpdesk into drivers, root causes and an action plan"
+  default_prompt: "Use $ticket-analysis-reporting to analyze this ticket export: map the fields, find the top drivers and root causes, and produce an HTML report with an action plan."
+policy:
+  allow_implicit_invocation: true

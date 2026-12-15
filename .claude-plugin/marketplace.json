@@ -1,0 +1,39 @@
+{
+  "name": "agent-skills",
+  "owner": {
+    "name": "CyrusAurora"
+  },
+  "metadata": {
+    "description": "Skills for HTML artifacts, ticket analysis and AI-native product redesign",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "any2html",
+      "description": "Turn files, notes, code or the last AI answer into a readable, interactive HTML page.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/any2html"
+      ]
+    },
+    {
+      "name": "ticket-analysis-reporting",
+      "description": "Analyze ticket exports from any helpdesk into drivers, root causes, SLA and an action plan with an HTML report.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/ticket-analysis-reporting"
+      ]
+    },
+    {
+      "name": "ai-native-reinvention",
+      "description": "Redesign a legacy system or manual business as an agent-native product, then build, test and run it.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/ai-native-reinvention"
+      ]
+    }
+  ]
+}

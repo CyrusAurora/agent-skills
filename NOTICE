@@ -1,0 +1,12 @@
+agent-skills
+Copyright (c) 2026 CyrusAurora. Licensed under the MIT License (see LICENSE).
+
+This repository includes material from html-effectiveness
+(https://github.com/thariqs/html-effectiveness), Copyright 2026 Anthropic PBC,
+licensed under the Apache License, Version 2.0.
+
+- skills/any2html/references/*.md quote 15 example prompts verbatim from the
+  html-effectiveness demo pages (marked "official") and adapt its scenario
+  taxonomy and page descriptions into reusable templates and build notes
+  (marked "synthesized"). The adaptations are modifications of the original.
+- A copy of the Apache License 2.0 is in skills/any2html/LICENSE-APACHE-2.0.

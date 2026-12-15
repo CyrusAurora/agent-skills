@@ -1,0 +1,29 @@
+# Conversation requirements → packaged references (manual coverage audit)
+
+- [x] Two first-class routes: existing legacy system → `legacy-system.md`; offline/manual business → `offline-business.md`.
+- [x] Legacy UI/state/behavior/code investigation, Khazix distillation, fact handoff → `legacy-system.md`, `LEGACY-DOSSIER.md`.
+- [x] Offline observation, decision archaeology, tacit knowledge, paper/chat/Excel → `offline-business.md`, `OFFLINE-OPERATIONS-DOSSIER.md`.
+- [x] Old design does not define TO-BE; business + organization reinvention → `reinvention.md`.
+- [x] Critique user assumptions, consider eliminate/no app, contrarian test → `reinvention.md`.
+- [x] Agent context/tools/intelligence/authority/environment/feedback → `agent-native-architecture.md`.
+- [x] DeepSeek plugin ideas and Super-agent runtime inspirations without forced base → `agent-native-architecture.md`, `technology-and-modularity.md`.
+- [x] Rust, Go, Zig, Mojo, MoonBit and goal-fit tech selection → `technology-and-modularity.md`.
+- [x] Frontend / dynamic interface / no-UI / Agent-first UX → `agent-first-experience.md`.
+- [x] 90-day freshness, primary sources, independent judgment → `frontier-scout.md`.
+- [x] Claude/Codex/multi-model and harness adaptation → `harness-adaptation.md`.
+- [x] Any-stage entry and progress recognition, missing dependencies → `resume-handoff.md`, `planning-and-dependencies.md`.
+- [x] Goal-driven builder execution, integration, debugging, actual delivery → `autonomous-building.md`.
+- [x] Independent reviews, business value, differential checks, failure honesty → `evaluation-and-review.md`.
+- [x] Legacy data migration, offline organizational adoption, cutover and rollback → `migration.md`.
+- [x] Operational autonomy, monitoring and model-driven evolution → `operations-and-evolution.md`.
+- [x] Human decision/approval when necessary → `decision-interviews.md`.
+- [x] Matt Pocock: precise context pointers, composability, tracer bullets, handoff → `SKILL.md`, `planning-and-dependencies.md`, `resume-handoff.md`.
+- [x] OpenAI Skill Creator: concise frontmatter, progressive disclosure, no unneeded scripts → `SKILL.md`, reference hierarchy.
+- [x] Test cases for both routes and interrupted stages → `evals/scenarios.md`.
+- [x] Nontechnical owner with vague goal, practical autonomous progress and no engineering questionnaire → `goal-to-usable-product.md`, `SKILL.md`, N1–N5.
+- [x] True usable product vs a beautiful UI or generated code → `real-user-outcome.md`, `REAL-WORLD-PILOT.md`.
+- [x] REA as optional evidence engine for valuable opaque legacy behaviors; behavior reconstruction without default feature parity → `deep-behavior-investigation.md`, `DEEP-BEHAVIOR-EVIDENCE.md`.
+- [x] Specialist engines only when genuinely beyond generic harness/model abilities; permissions, environment, licensing and evidence limits → `specialist-engines.md`.
+- [x] Keploy traffic record/replay, PM4Py event process mining (AGPL), Frida/angr deep binary, AFL++ fuzzing, Z3 constraints; OPA/Debezium/OTel eBPF conditional → `specialist-engines.md`.
+- [x] Avoid generic BrowserSkill/agent-browser/Serena/Context7 overlap with native browser/computer/DB/codegraph → `specialist-engines.md`, `harness-adaptation.md`.
+- [x] No mandatory tools, install step, role topology, stage sequence or template quota; freedom of SOTA model → `SKILL.md`.
