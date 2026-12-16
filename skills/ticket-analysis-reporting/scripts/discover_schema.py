@@ -183,7 +183,7 @@ def propose_mapping(headers: list[str], rows: list[dict[str, Any]]) -> dict[str,
     scored.sort(key=lambda item: (-item[0], list(FIELDS).index(item[1])))
     mapping: dict[str, Any] = {}
     used: set[str] = set()
-    for total, field, header, name_score, fit in scored:
+    for _total, field, header, name_score, fit in scored:
         if field in mapping or header in used:
             continue
         mapping[field] = {"column": header, "confidence": "high" if name_score >= 3 and fit >= 0.8 else ("low" if fit < 0.5 else "medium"),

@@ -12,7 +12,8 @@ Bug reports, fixes and new scenarios are welcome.
 6. Run the same checks as CI:
 
 ```bash
-pip install pyyaml
+pip install pyyaml ruff
+ruff check .
 python3 scripts/check_skills.py
 python3 skills/ai-native-reinvention/scripts/validate_skill.py skills/ai-native-reinvention
 python3 -m unittest discover -s skills/any2html/scripts -p 'test_*.py'

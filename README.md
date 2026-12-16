@@ -12,11 +12,12 @@
 
 ## 安装
 
-**npx skills**（自动识别本机的 Agent）：
+**npx skills**（[skills CLI](https://github.com/vercel-labs/skills)，需要 Node.js 22.20 及以上）。它会让你选要装的 Skill 和 Agent；默认只装进当前项目，加 `-g` 才对所有项目生效：
 
 ```bash
-npx skills add CyrusAurora/agent-skills
-npx skills add CyrusAurora/agent-skills --skill any2html -a claude-code   # 只装一个
+npx skills add CyrusAurora/agent-skills -g                                # 所有项目
+npx skills add CyrusAurora/agent-skills --skill any2html -a claude-code   # 只装一个，只在当前项目
+npx skills add CyrusAurora/agent-skills -g -a codex cursor opencode -y    # 不弹选项
 ```
 
 **Claude Code 插件市场：**
@@ -28,14 +29,14 @@ npx skills add CyrusAurora/agent-skills --skill any2html -a claude-code   # 只�
 /plugin install ai-native-reinvention@agent-skills
 ```
 
-**手动复制：** 把 `skills/` 下需要的目录复制到 `~/.claude/skills/`（只对当前项目生效就放到 `.claude/skills/`），其他 Agent 放到各自的 skills 目录。
+**手动复制：** 把 `skills/` 下需要的目录复制到 `~/.claude/skills/`（Claude Code）或 `~/.agents/skills/`（Codex、Cursor、OpenCode）。只对一个项目生效，就放到项目根目录的 `.claude/skills/` 或 `.agents/skills/`。
 
 ```bash
 git clone https://github.com/CyrusAurora/agent-skills
 cp -r agent-skills/skills/any2html ~/.claude/skills/
 ```
 
-装好后开一个新会话。直接描述任务就会触发，也可以点名，比如“用 any2html 把上面的方案做成网页”。
+装好后开一个新会话，Agent 启动时才会加载 Skill。直接描述任务就会触发，也可以点名，比如“用 any2html 把上面的方案做成网页”。
 
 ## any2html
 
@@ -67,6 +68,7 @@ python3 scripts/analyze_tickets.py samples/helpdesk-export.csv --sla-target high
 ## 运行要求
 
 - Python 3.10 及以上，用于各 Skill 的脚本，不需要额外安装依赖。
+- Node.js 22.20 及以上，只有用 `npx skills` 安装时需要。
 - 报告和页面在浏览器里打开即可。
 
 ## 参与

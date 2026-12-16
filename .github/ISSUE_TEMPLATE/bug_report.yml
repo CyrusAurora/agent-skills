@@ -1,0 +1,34 @@
+name: Bug report
+description: A skill misfires, a script fails, or the output is wrong
+labels: [bug]
+body:
+  - type: input
+    id: skill
+    attributes:
+      label: Skill
+      placeholder: ticket-analysis-reporting
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened and what you expected
+      description: For a script, include the exact command and its output.
+    validations:
+      required: true
+  - type: input
+    id: agent
+    attributes:
+      label: Agent and version
+      placeholder: Claude Code 2.x, Codex CLI, Cursor, OpenCode…
+  - type: input
+    id: install
+    attributes:
+      label: How you installed it
+      placeholder: npx skills add / plugin marketplace / manual copy, plus the commit
+  - type: textarea
+    id: data
+    attributes:
+      label: Sample input
+      description: Use a few synthetic rows. Do not post real tickets, customer data or credentials.
+      render: text

@@ -224,7 +224,7 @@ def repeat_contacts(tickets: list[dict[str, Any]], window_days: int, topic_field
     repeats, same_topic = [], []
     for items in by_requester.values():
         items.sort(key=lambda t: t["created_at"])
-        for earlier, later in zip(items, items[1:]):
+        for earlier, later in zip(items, items[1:], strict=False):
             if later["created_at"] - earlier["created_at"] <= timedelta(days=window_days):
                 repeats.append(later["id"])
                 if topic_field and earlier.get(topic_field) and earlier.get(topic_field) == later.get(topic_field):

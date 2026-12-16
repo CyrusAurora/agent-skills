@@ -12,11 +12,12 @@ Three skills for Claude Code, Codex and other agents that read the Agent Skills 
 
 ## Install
 
-**npx skills** (detects the agents on your machine):
+**npx skills** ([skills CLI](https://github.com/vercel-labs/skills), needs Node.js 22.20 or later). It asks which skills and agents to install, and installs into the current project unless you add `-g`:
 
 ```bash
-npx skills add CyrusAurora/agent-skills
-npx skills add CyrusAurora/agent-skills --skill any2html -a claude-code   # one skill only
+npx skills add CyrusAurora/agent-skills -g                                # all projects
+npx skills add CyrusAurora/agent-skills --skill any2html -a claude-code   # one skill, this project only
+npx skills add CyrusAurora/agent-skills -g -a codex cursor opencode -y    # no prompts
 ```
 
 **Claude Code plugin marketplace:**
@@ -28,14 +29,14 @@ npx skills add CyrusAurora/agent-skills --skill any2html -a claude-code   # one 
 /plugin install ai-native-reinvention@agent-skills
 ```
 
-**Manual copy:** copy the directories you want from `skills/` into `~/.claude/skills/` (or `.claude/skills/` for one project), or into your agent's skills directory.
+**Manual copy:** copy the directories you want from `skills/` into `~/.claude/skills/` for Claude Code, or `~/.agents/skills/` for Codex, Cursor and OpenCode. For a single project use `.claude/skills/` or `.agents/skills/` in the project root.
 
 ```bash
 git clone https://github.com/CyrusAurora/agent-skills
 cp -r agent-skills/skills/any2html ~/.claude/skills/
 ```
 
-Start a new session afterwards. Describe the task and the skill triggers, or name it: "use any2html to turn the plan above into a page".
+Start a new session afterwards; agents load skills at startup. Describe the task and the skill triggers, or name it: "use any2html to turn the plan above into a page".
 
 ## any2html
 
@@ -67,6 +68,7 @@ For requests like "this old system is painful, redesign it from the business goa
 ## Requirements
 
 - Python 3.10 or later for the bundled scripts, with no extra packages.
+- Node.js 22.20 or later, only for `npx skills`.
 - A browser to open reports and pages.
 
 ## Contributing

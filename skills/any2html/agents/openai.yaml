@@ -1,4 +1,4 @@
 interface:
   display_name: "Any to HTML"
-  short_description: "把文件、对话成果和结构化内容转换为交互式 HTML"
+  short_description: "Turn files, notes, code or the last AI answer into an interactive HTML page"
   default_prompt: "Use $any2html to turn the previous AI response into a clear, interactive HTML artifact."

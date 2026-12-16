@@ -12,9 +12,9 @@
 
 For opaque or binary-only components whose *specific behavior* is valuable, use [deep-behavior-investigation.md](deep-behavior-investigation.md) and the optional engines indexed in [specialist-engines.md](specialist-engines.md). Do not reverse engineer every component by default.
 
-## Khazix / AIHOT-inspired distillation
+## Distill, don't copy
 
-The supplied AIHOT case describes studying old code and distilling it into a decoupled capability document and handoff, with alternative models reviewing the material; a fresh builder can implement the new solution without mechanically inheriting implementation structure. Independent comparison, test execution and operational review matter **when old behavior is a useful baseline**.
+One approach that works (see [source-notes.md](source-notes.md)): study the old code and distill it into a decoupled capability document and handoff, with alternative models reviewing the material; a fresh builder can implement the new solution without mechanically inheriting implementation structure. Independent comparison, test execution and operational review matter **when old behavior is a useful baseline**.
 
 Adapt this to zero-based business reinvention:
 
