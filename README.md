@@ -12,31 +12,54 @@
 
 ## 安装
 
-**npx skills**（[skills CLI](https://github.com/vercel-labs/skills)，需要 Node.js 22.20 及以上）。它会让你选要装的 Skill 和 Agent；默认只装进当前项目，加 `-g` 才对所有项目生效：
+**npx skills**（[skills CLI](https://github.com/vercel-labs/skills)，需要 Node.js 22.20 及以上）。不加 `-a`、`-y` 时，它会问你装哪些 Skill、装给哪些 Agent；在 Cursor 等 Agent 里运行时会跳过提问直接安装。默认只装进当前项目，加 `-g` 才对所有项目生效：
 
 ```bash
 npx skills add CyrusAurora/agent-skills -g                                # 所有项目
 npx skills add CyrusAurora/agent-skills --skill any2html -a claude-code   # 只装一个，只在当前项目
-npx skills add CyrusAurora/agent-skills -g -a codex cursor opencode -y    # 不弹选项
+npx skills add CyrusAurora/agent-skills -g -a codex cursor opencode -y    # 不提问
 ```
 
-**Claude Code 插件市场：**
+安装时会显示 Gen、Socket、Snyk 三家的安全评估。Snyk 给 any2html 和 ai-native-reinvention 标的 Med Risk（W011）是指它们会读你交给它的文件、网页、工单文本，这些内容里可能藏着针对 Agent 的指令。Skill 自带的脚本只用 Python 标准库，不联网。项目级安装会在项目根目录生成 `skills-lock.json`，记录来源和 commit，`npx skills update` 靠它更新；想让团队装到同样的版本就把它提交进仓库。
+
+**Claude Code 插件市场：** 下面是 Claude Code 会话里输入的斜杠命令，也可以在终端用 `claude plugin marketplace add …`、`claude plugin install …`。
 
 ```text
 /plugin marketplace add CyrusAurora/agent-skills
-/plugin install any2html@agent-skills
-/plugin install ticket-analysis-reporting@agent-skills
-/plugin install ai-native-reinvention@agent-skills
+/plugin install any2html@cyrusaurora-skills
+/plugin install ticket-analysis-reporting@cyrusaurora-skills
+/plugin install ai-native-reinvention@cyrusaurora-skills
 ```
 
 **手动复制：** 把 `skills/` 下需要的目录复制到 `~/.claude/skills/`（Claude Code）或 `~/.agents/skills/`（Codex、Cursor、OpenCode）。只对一个项目生效，就放到项目根目录的 `.claude/skills/` 或 `.agents/skills/`。
 
 ```bash
 git clone https://github.com/CyrusAurora/agent-skills
-cp -r agent-skills/skills/any2html ~/.claude/skills/
+mkdir -p ~/.claude/skills && cp -r agent-skills/skills/any2html ~/.claude/skills/     # 所有项目
+mkdir -p .agents/skills && cp -r agent-skills/skills/any2html .agents/skills/         # 只在当前项目
 ```
 
+### 确认装好了
+
+- `npx skills list`（全局安装加 `-g`）列出已装的 Skill。Cursor、Codex、OpenCode 共用 `.agents/skills`，列表里的 Agent 名不一定都显示出来。
+- Claude Code：开新会话后输入 `/`，能看到 `/any2html` 等；插件方式安装的在 `/plugin` 里也能看到。
+- OpenCode：`opencode debug skill`。
+
 装好后开一个新会话，Agent 启动时才会加载 Skill。直接描述任务就会触发，也可以点名，比如“用 any2html 把上面的方案做成网页”。
+
+### 先试一下
+
+Skill 要在一个已登录、能调用模型的 Agent 里才会工作。手上没有付费账号时，可以用 OpenCode 自带的免费模型试（`opencode models opencode` 里名字以 `-free` 结尾的那些，不用注册）：
+
+```bash
+npm i -g opencode-ai
+npx skills add CyrusAurora/agent-skills -a opencode -y
+cp -r .agents/skills/ticket-analysis-reporting/samples/helpdesk-export.csv .
+opencode run --auto -m opencode/deepseek-v4.1-flash-free \
+  "用 ticket-analysis-reporting 分析 helpdesk-export.csv，生成 ticket-report.html"
+```
+
+工单报告要 Agent 一步步跑脚本、写页面，免费模型上大约 5 分钟。非交互运行时要允许 Agent 写文件，否则会一直停在等待授权：OpenCode 用 `--auto`，Claude Code 用 `claude -p --permission-mode acceptEdits`，Codex 用 `codex exec --approve-for-me`。只想看分析结果、不想用模型，可以直接运行下面 ticket-analysis-reporting 一节的脚本。
 
 ## any2html
 

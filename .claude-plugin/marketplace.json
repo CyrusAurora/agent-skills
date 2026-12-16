@@ -1,11 +1,11 @@
 {
-  "name": "agent-skills",
+  "name": "cyrusaurora-skills",
   "owner": {
     "name": "CyrusAurora"
   },
   "metadata": {
     "description": "Skills for HTML artifacts, ticket analysis and AI-native product redesign",
-    "version": "1.0.1"
+    "version": "1.0.2"
   },
   "plugins": [
     {

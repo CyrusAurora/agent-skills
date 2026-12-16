@@ -12,31 +12,54 @@ Three skills for Claude Code, Codex and other agents that read the Agent Skills 
 
 ## Install
 
-**npx skills** ([skills CLI](https://github.com/vercel-labs/skills), needs Node.js 22.20 or later). It asks which skills and agents to install, and installs into the current project unless you add `-g`:
+**npx skills** ([skills CLI](https://github.com/vercel-labs/skills), needs Node.js 22.20 or later). Without `-a` and `-y` it asks which skills and agents to install; run inside an agent such as Cursor it skips the questions and installs. It installs into the current project unless you add `-g`:
 
 ```bash
 npx skills add CyrusAurora/agent-skills -g                                # all projects
 npx skills add CyrusAurora/agent-skills --skill any2html -a claude-code   # one skill, this project only
-npx skills add CyrusAurora/agent-skills -g -a codex cursor opencode -y    # no prompts
+npx skills add CyrusAurora/agent-skills -g -a codex cursor opencode -y    # no questions
 ```
 
-**Claude Code plugin marketplace:**
+The installer shows security ratings from Gen, Socket and Snyk. Snyk's Med Risk (W011) for any2html and ai-native-reinvention means they read files, pages and ticket text you give them, and that content could carry instructions aimed at the agent. The bundled scripts use only the Python standard library and make no network calls. A project install also writes `skills-lock.json` with the source and commit; `npx skills update` uses it. Commit it if your team should get the same version.
+
+**Claude Code plugin marketplace:** these are slash commands typed in a Claude Code session. From a terminal, use `claude plugin marketplace add …` and `claude plugin install …`.
 
 ```text
 /plugin marketplace add CyrusAurora/agent-skills
-/plugin install any2html@agent-skills
-/plugin install ticket-analysis-reporting@agent-skills
-/plugin install ai-native-reinvention@agent-skills
+/plugin install any2html@cyrusaurora-skills
+/plugin install ticket-analysis-reporting@cyrusaurora-skills
+/plugin install ai-native-reinvention@cyrusaurora-skills
 ```
 
 **Manual copy:** copy the directories you want from `skills/` into `~/.claude/skills/` for Claude Code, or `~/.agents/skills/` for Codex, Cursor and OpenCode. For a single project use `.claude/skills/` or `.agents/skills/` in the project root.
 
 ```bash
 git clone https://github.com/CyrusAurora/agent-skills
-cp -r agent-skills/skills/any2html ~/.claude/skills/
+mkdir -p ~/.claude/skills && cp -r agent-skills/skills/any2html ~/.claude/skills/     # all projects
+mkdir -p .agents/skills && cp -r agent-skills/skills/any2html .agents/skills/         # this project only
 ```
 
+### Check the install
+
+- `npx skills list` (add `-g` for global installs) lists installed skills. Cursor, Codex and OpenCode share `.agents/skills`, so not every agent name shows up in the list.
+- Claude Code: in a new session type `/` and look for `/any2html` and the others; plugin installs also show under `/plugin`.
+- OpenCode: `opencode debug skill`.
+
 Start a new session afterwards; agents load skills at startup. Describe the task and the skill triggers, or name it: "use any2html to turn the plan above into a page".
+
+### Try it
+
+A skill only works inside an agent that is signed in and can call a model. Without a paid account, OpenCode's free models work with no sign-up (the ones ending in `-free` in `opencode models opencode`):
+
+```bash
+npm i -g opencode-ai
+npx skills add CyrusAurora/agent-skills -a opencode -y
+cp .agents/skills/ticket-analysis-reporting/samples/helpdesk-export.csv .
+opencode run --auto -m opencode/deepseek-v4.1-flash-free \
+  "Use ticket-analysis-reporting to analyze helpdesk-export.csv and write ticket-report.html"
+```
+
+A ticket report means the agent runs the scripts and writes the page step by step; on a free model it takes about 5 minutes. In non-interactive runs the agent must be allowed to write files or it waits for approval indefinitely: `--auto` in OpenCode, `claude -p --permission-mode acceptEdits` in Claude Code, `codex exec --approve-for-me` in Codex. To see the analysis without a model, run the scripts in the ticket-analysis-reporting section below.
 
 ## any2html
 

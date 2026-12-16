@@ -45,7 +45,7 @@ Record every exclusion with its row count.
 
 ```bash
 python3 <skill-dir>/scripts/analyze_tickets.py export.csv --mapping mapping.json \
-  --sla-target High=8 --sla-target Normal=48 --repeat-window-days 7 --out metrics.json
+  --sla-target high=8 --sla-target normal=48 --repeat-window-days 7 --out metrics.json
 ```
 
 It computes volume and trend, Pareto by category or product, keyword themes, resolution and first-response time, SLA compliance, backlog, repeat contacts, reopen rate, CSAT and channel mix, and lists deflection candidates. Analyses with missing fields appear under `skipped`. Definitions and caveats are in [references/analysis-methods.md](references/analysis-methods.md). Use `scripts/calculate_work_hours.py` when the user's SLA counts business hours only.

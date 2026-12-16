@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2 – 2026-12-16
+
+- Claude Code marketplace renamed to `cyrusaurora-skills`: Claude Code reserves `agent-skills` for Anthropic, so `/plugin marketplace add` failed. Install with `/plugin install <skill>@cyrusaurora-skills`.
+- README: how to check the install, a free way to try the skills with OpenCode, permission flags for non-interactive runs, what the installer's security ratings and `skills-lock.json` mean, `mkdir -p` and project paths for manual copy.
+
 ## 1.0.1 – 2026-12-16
 
 - README: `npx skills add` installs into the current project by default; document `-g`, `-y` and the Node.js version it needs, and list the skill folders for Codex, Cursor and OpenCode.
