@@ -9,6 +9,10 @@ Use when model progress, open-source projects, language/runtime maturity, AI arc
 - Inspect whether a system is production-ready, experimental or conceptual. Be precise about missing features, supported environments, provider lock-in, license, costs, security model and active maintenance.
 - Search for counterexamples and dissent. Explain *why* a frontier option would beat the strongest viable alternative for this mission.
 
+## Check for overlap before adding a layer
+
+For a host feature, verify whether the target edition already covers the whole job, including identity, collaboration, offline behavior and administrator policy where relevant. Record dates and distinguish shipped features from announced plans. Use [product decisions](product-decisions.md) to test what to remove if the host catches up. Compare observed tasks, including onboarding and recovery, with the same task in the candidate.
+
 ## What to scan
 
 Model reasoning/tool use, long-running agents, coding harnesses, context/memory and retrieval, tool/MCP/A2A interoperability, plugins and capability registries, sandboxing, evals, generative UX, durable workflows, runtime and database advances, compiled languages and relevant domain products.

@@ -18,6 +18,10 @@ Use to challenge an idea, audit an architecture, judge agent autonomy, compare m
 - Obtain machine-verifiable evidence where possible. Model-review agreement is weaker than runnable tests or real-world results.
 - If deploying agent autonomy, use appropriate offline simulations, shadow mode with controlled side effects, staged authorization and evaluation of decision quality.
 
+## Review the whole promise
+
+For a full review read every in-scope source, including unchanged instructions, examples, captions and edge cases. Walk a single promise from the user need through the contract and interface to an observed effect. Try to break it with a change of identity, context or timing. Check contradictions, missing transitions, inaccurate copy and adjacent behavior. Tie findings to evidence, consequence and a check that would close them. Respect narrower review requests.
+
 ## Skill-level evaluation
 
 Compare (A) strong model + mission without custom skill, (B) this lean skill with relevant references, and optionally (C) an exhaustive methodology prompt. Hold task data, tools, budget and model as comparable as practical. Blind-review creative quality; machine-check artifact validity and end-to-end outcomes. Measure human interruptions, needless documents, elapsed time and token/cost overhead. Remove material with no demonstrated contribution.

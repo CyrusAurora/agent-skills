@@ -1,6 +1,6 @@
 # Analysis methods
 
-Use the definitions below and state them in the report next to the numbers they produce.
+Use the applicable definitions and show them near the numbers. If the analysis needs a separate calculation, record its inputs, eligible rows and method.
 
 ## Volume and trend
 
@@ -18,7 +18,7 @@ Use the definitions below and state them in the report next to the numbers they 
 ## Pareto
 
 - Sort drivers by count and find the smallest set that reaches 80% of tickets (the vital few).
-- Repeat the Pareto on handling time (count × median resolution time) when effort matters more than volume; the order often changes.
+- For workload, sum measured active handling time where available. Calendar time includes waiting. Multiplying volume by median time to resolution cannot establish staffing effort.
 
 ## Root cause analysis
 
@@ -31,12 +31,12 @@ Use the definitions below and state them in the report next to the numbers they 
 
 - Resolution time = `resolved_at` − `created_at`, in calendar hours, reported as median and p90 rather than mean. Exclude negative durations and report how many.
 - Business-hours SLAs need `calculate_work_hours.py` with the user's working windows and holidays.
-- SLA compliance comes from the export's SLA field when present; otherwise from `--sla-target` per priority. Report breaches by priority and by category.
+- SLA compliance comes from the export's SLA field when present; otherwise from `--sla-target` per priority. State how many tickets could be judged. Recount by priority or category only when the fields support it.
 - First response time works the same way with `first_response_at`.
 
 ## Backlog
 
-- Open = status not closed or resolved, or no `resolved_at` when status is missing. Report open count and age as of the export date.
+- Open = status not closed or resolved, or no `resolved_at` when status is missing. Report the actual cutoff used. Supply a verified export time with `--as-of` when known. Otherwise the script infers a cutoff from events. Do not label it as the export time.
 
 ## Repeat contacts and reopens
 
@@ -57,4 +57,4 @@ Use the definitions below and state them in the report next to the numbers they 
 
 ## Action plan
 
-For each driver: lever (product fix, process or policy change, automation, self-service, knowledge-base article, routing, training), owner, expected reduction and its basis, metric, guardrail, review date. Rank by expected reduction against effort. Put the few actions that remove most recurring demand first.
+For each driver: lever (product fix, process or policy change, automation, self-service, knowledge-base article, routing, training), owner and review date if known, metric and guardrail. Label proposals and provide estimates only with supporting assumptions. Rank by the expected user benefit and effort. Put the few actions that remove most recurring demand first.

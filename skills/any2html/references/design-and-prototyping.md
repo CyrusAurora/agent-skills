@@ -26,4 +26,4 @@
 - **Source:** `synthesized`
 - **Page:** https://thariqs.github.io/html-effectiveness/08-prototype-interaction.html
 - **Reusable template:** Create a throwaway single-file HTML prototype of `{{interaction flow}}` with realistic fake data and only enough fidelity to judge `{{design question}}` before implementation.
-- **Build:** Model the critical states and transitions, surface the current state, support reset, and label the prototype as non-production. Add export only if the user is making a persistent ordering, selection, or parameter decision; a pure click-through does not require it.
+- **Build:** Start from an existing task, preserve surrounding behavior, show how returning users resume, exercise interruption and recovery where relevant, surface the current state, support reset, and label the prototype as non-production. Add export only if the user is making a persistent ordering, selection, or parameter decision; a pure click-through does not require it.

@@ -12,7 +12,9 @@ The user's expertise is not a prerequisite. The model owns the difficult synthes
 - Challenge the framing. What if no app were needed? What if most of the human process could disappear? Which single meaningful end-to-end outcome should an agent own?
 - Do not assume the user wants an explainer. If the user requested delivery and execution tools exist, actually work toward a runnable outcome.
 
-### Two evidence routes, one ambition
+### Select evidence for this decision
+
+**New product or feature:** see [product decisions](product-decisions.md). Start from the current alternative or a single moment of friction. A local fix should preserve the surrounding experience.
 
 **Existing software:** use [legacy-system.md](legacy-system.md). Capture observable actions and important latent rules through UI, code, integrations, sample records and incidents. Separate factual legacy evidence from the new business design. Consider deep examination only for valuable opaque behavior. Don't implement every old screen or workflow.
 
@@ -53,10 +55,6 @@ Use the current harness's native capabilities. For transfers, preserve the small
 
 ## What success sounds like to a nontechnical user
 
-Use plain-language checkpoints:
-- "我理解你要解决的是……而不是再做一个旧式管理后台。"
-- "我发现两条更有价值的方向，推荐……因为……。"
-- "已经在测试环境完成了这个真实案例；还没验证的是……。"
-- "下一步我能直接完成……；我只需要你决定……。"
+Use plain language grounded in an observable result. For example, if verified, write “重试后只有一条预约记录。测试环境已核对，门店端还没验证。” Omit filler and internal method names. Adapt the detail to the recipient.
 
 The statements must be backed by actual work. Don't replace candid evidence with optimistic rhetoric. Involve the user when domain truth or authorization genuinely cannot be inferred.

@@ -2,7 +2,7 @@
 
 `scripts/validate_skill.py` checks metadata, links and structure. Measure behavior with the comparison below.
 
-For behavior testing, choose at least one representative case from each route and one cross-harness case in `scenarios.md`. Keep the real mission, tool permissions, model, compute budget and source evidence comparable:
+For behavior testing, use `scenarios.md` to sample a new product, a feature change, a legacy system, a manual process and a cross-harness handoff. Keep the real mission, tool permissions, model, compute budget and source evidence comparable:
 
 - **A:** frontier model, same materials, no custom Skill.
 - **B:** same model/materials, concise `SKILL.md`, appropriate on-demand references.

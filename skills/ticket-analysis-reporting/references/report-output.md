@@ -2,15 +2,13 @@
 
 ## Design
 
-Ask whether the user has an existing report, style guide or brand. When they do, follow its structure, colors, type, number formatting and chart conventions, and confirm any planned departure.
-
-Without one, write a short design plan before building: color tokens and their purpose, type scale, number formatting, spacing and content width, and a layout tied to the audience. Adapt `assets/report-shell.html` or build an equivalent self-contained page: inline CSS and JavaScript, system fonts, semantic HTML, keyboard navigation, visible focus, mobile layout, print styles and reduced-motion support.
+Use a supplied design system when available. Lead with the decision and its strongest evidence. Use a consistent type scale, aligned numbers, explicit units and restrained emphasis. Adapt `assets/report-shell.html` or use a self-contained equivalent with keyboard access, focus, narrow layout, print styles and reduced motion. Remove the comparison block and its script references when periods are unavailable. A missing baseline must never display as zero.
 
 ## Structure
 
 Keep only the sections the analysis supports:
 
-1. **Summary:** the result, what changed, and the three to five actions that matter, each with expected impact.
+1. **Summary:** the result, what changed, and the first action to take and why.
 2. **Volume and trend:** totals for the compared periods, absolute and percentage change, scope and exclusions.
 3. **Top drivers:** Pareto chart and table; the vital few.
 4. **Root causes:** per driver, the cause chain, evidence and its strength, the owner.
@@ -22,13 +20,13 @@ Keep only the sections the analysis supports:
 
 ## Navigation
 
-On desktop, show a persistent table of contents with every section and useful subsection. Use stable IDs and normal anchor links so navigation works without JavaScript, and mark the current item with `aria-current="location"`. Below the desktop breakpoint, switch to a collapsible top menu with 44px touch targets that closes after selection. Hide navigation when printing.
+For long reports only, offer a table of contents on desktop with every section and useful subsection. Use stable IDs and normal anchor links so navigation works without JavaScript, and mark the current item with `aria-current="location"`. Below the desktop breakpoint, switch to a collapsible top menu with 44px touch targets that closes after selection. Hide navigation when printing.
 
 ## Drill-down
 
-Make every decision-relevant number clickable: period totals, category counts, SLA breaches, open tickets, repeat contacts, low ratings, deflection candidates, and both parts of every fraction. Explain each fraction in one sentence beside it.
+Explain each consequential figure with its definition, period, exclusions and denominator. For a shared file default to safe aggregate counts and methodology. Strip raw ticket arrays, private keys, text, comments and disclosive small groups before packaging. The example shell accepts plain values without a view. Remove unused views, records and controls. Never equate hiding a drawer with removing its contents.
 
-The drill-down lists the tickets behind the number. For each ticket show, as available: ID and subject, category and product, priority and channel, created and resolved time, the original description, the original resolution, and the analyst's category, cause and next action. Put durations last. Show "Not in export" for missing fields, and never present an analyst summary as the customer's words.
+Only in an authorized detail report, open exact supporting records on demand and return focus to the trigger. Label analyst judgments separately. For fractions reconcile numerator and denominator independently. Rebuild matching sets from eligible rows. Some script ID lists are truncated. If detail cannot be reconciled, state the limitation and omit the link. Keep only necessary fields.
 
 Escape all ticket text. Build the DOM with text nodes, not `innerHTML`. When embedding report data in a `<script>`, run `python3 <skill-dir>/scripts/encode_report_data.py report-data.json` (or escape `<`, `>`, `&`, U+2028 and U+2029, or embed base64 JSON), because a raw `</script>` in ticket text would end the script element.
 
@@ -38,4 +36,4 @@ Escape all ticket text. Build the DOM with text nodes, not `innerHTML`. When emb
 - Show percentages with their counts when samples are small.
 - Separate a measured change from its explanation, and state how strong the evidence is: confirmed fix, likely, coincidental, unknown.
 - When categories mix different kinds of labels, apply one documented precedence rule.
-- Keep excluded tickets visible in a drill-down.
+- Account for exclusions with counts and reasons. Apply the same audience boundary to excluded records and exports.

@@ -1,6 +1,7 @@
 # Conversation requirements → packaged references (manual coverage audit)
 
-- [x] Two first-class routes: existing legacy system → `legacy-system.md`; offline/manual business → `offline-business.md`.
+- [x] New products and small features → `product-decisions.md`, `agent-first-experience.md`, cases P1–P5.
+- [x] Existing evidence routes: existing legacy system → `legacy-system.md`; offline/manual business → `offline-business.md`.
 - [x] Legacy UI/state/behavior/code investigation, Khazix distillation, fact handoff → `legacy-system.md`, `LEGACY-DOSSIER.md`.
 - [x] Offline observation, decision archaeology, tacit knowledge, paper/chat/Excel → `offline-business.md`, `OFFLINE-OPERATIONS-DOSSIER.md`.
 - [x] Old design does not define TO-BE; business + organization reinvention → `reinvention.md`.

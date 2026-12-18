@@ -1,10 +1,12 @@
-# EXPERIENCE HYPOTHESES — [mission]
+# Experience decision — [task]
 
-- **User and agent jobs-to-be-done:**
-- **Concept A: invisible/background agent:** touchpoints, status, exceptions, correction and trust.
-- **Concept B: agent workspace:** goals, tasks, decisions, evidence, outputs and authorizations.
-- **Concept C: generated/structured UI:** components, interaction guardrails, accessibility and limits.
-- **Compelling alternatives:** Conventional UI? API-only? no new application?
-- **Prototype links and representative tasks:**
-- **User observations and outcome measures:**
-- **Decision, uncertainty and next experiment:**
+Keep only the lines that affect this choice.
+
+- Person, trigger, existing alternative and where it fails
+- Proposed change and what can disappear
+- First correct result and evidence the user can inspect
+- Return, correction or handoff without the original conversation
+- What stays unchanged, including neighboring actions
+- Most damaging failure and how the user recovers
+- Task, comparison, actual observations and open questions
+- Recommended decision and what could change it

@@ -14,6 +14,6 @@ Use for blank-sheet ideation, business model reinvention, organization change or
 
 ## Output depends on decision maturity
 
-For early ideas, give one compelling agent-native thesis plus a serious alternative and a decisive experiment. For a decision-ready mission, write `MISSION.md` and an optional `OPPORTUNITY-THESIS.md`. Do not force a three-option menu or complete PRD before a prototype.
+For early ideas, give one compelling agent-native thesis plus a serious alternative and a decisive experiment. For a decision-ready mission, recommend one path. Use `MISSION.md` or `OPPORTUNITY-THESIS.md` only if the handoff benefits. Do not force a three-option menu or complete PRD before a prototype.
 
 When business constraints are unknown, state them. Do not translate a provocative suggestion into an irreversible execution decision without authorization. Keep authentic legal, financial, privacy and external commitments separate from old internal habits.

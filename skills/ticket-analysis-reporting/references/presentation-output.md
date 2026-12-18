@@ -4,7 +4,7 @@ Create a presentation only when the user requests one. Derive it from the confir
 
 ## Intake
 
-Confirm:
+Use available context. Ask only about gaps that materially affect the decision or disclosure scope. Consider the following.
 
 - audience and meeting purpose;
 - speaking time and target page count;
@@ -24,9 +24,9 @@ Use this decision sequence:
 3. current root-cause structure;
 4. the few actions that can remove most recurring demand;
 5. targets, owners, guardrails, and review dates;
-6. appendix with ticket detail and definitions.
+6. appendix with definitions and evidence permitted for this audience.
 
-Write conclusion titles. Keep detailed ticket text in an appendix or linked HTML, not on the main slides. Include absolute counts whenever percentages use small samples.
+Write conclusion titles. Default to aggregates. Check slide notes, attachments and linked reports against the same disclosure limits. Include absolute counts whenever percentages use small samples.
 
 ## Validation
 

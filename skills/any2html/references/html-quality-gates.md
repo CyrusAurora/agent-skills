@@ -57,9 +57,11 @@ Do not use `--allow-source-placeholders` for unresolved scenario-catalog placeho
 
 Then verify in a browser when available:
 
-1. Load with `browser-harness` using `new_tab(...)` for the first navigation.
+1. Open the delivered file in an authorized browser available to this host. Check the actual rendering. An offline snapshot must work without a network.
 2. Inspect the accessibility tree and targeted DOM state.
 3. Exercise primary navigation and every state-changing control.
-4. Verify copy/export output, reset behavior, narrow viewport, keyboard use, and console errors.
+4. Close a detail view and verify the previous position and keyboard focus. Try a long label, a narrow viewport, reduced motion and rapid reversal. Inspect console errors.
+5. For an editor, change a value twice and inspect the actual exported content. Open it at the intended destination if available. Verify reset and failed copy behavior. For a reader, follow a claim to its source and back.
+6. Check every visible and hidden field that travels with the file, including embedded data and comments. Show the date or coverage of a snapshot when it affects decisions. Remove anything the recipient cannot receive. A hidden panel provides no access control.
 
 If browser control is unavailable, provide the static validation result and say that interaction/layout was not browser-verified.

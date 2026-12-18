@@ -47,9 +47,9 @@ The profiler accepts a date, score, flag or number column only when at least 60%
 | Missing | Effect | Fallback |
 |---|---|---|
 | `category`, `product` | No Pareto by category | Build a taxonomy from `subject`/`description` |
-| `resolved_at` | No resolution time, SLA or deflection timing | Use `status` for backlog only |
-| `priority` and `sla_met` | No SLA compliance | Ask for one target for all tickets |
-| `requester` | No repeat-contact analysis | Use `organization` as a coarse proxy, and say so |
+| `resolved_at` | No calculated resolution time or time-based SLA | Check exported SLA flags separately. Use status for backlog |
+| `priority` and `sla_met` | No SLA compliance | Skip compliance unless a verified priority and target can be supplied or a separate documented calculation is authorized |
+| `requester` | No repeat-contact analysis | If useful, report organization-level demand separately. It cannot establish individual repeats |
 | `satisfaction` | No CSAT | Use reopen rate and repeat contacts as quality signals |
 | `description`, `resolution` | Weak root-cause and knowledge-base work | Read tickets in the source system, or ask for a richer export |
 

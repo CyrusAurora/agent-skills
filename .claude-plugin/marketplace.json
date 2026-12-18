@@ -4,8 +4,8 @@
     "name": "CyrusAurora"
   },
   "metadata": {
-    "description": "Skills for HTML artifacts, ticket analysis and AI-native product redesign",
-    "version": "1.0.2"
+    "description": "Product decisions, feature delivery, HTML artifacts and ticket analysis",
+    "version": "1.1.0"
   },
   "plugins": [
     {
@@ -19,7 +19,7 @@
     },
     {
       "name": "ticket-analysis-reporting",
-      "description": "Analyze ticket exports from any helpdesk into drivers, root causes, SLA and an action plan with an HTML report.",
+      "description": "Analyze ticket exports and recommend a change with supporting evidence and audience-appropriate reporting.",
       "source": "./",
       "strict": false,
       "skills": [
@@ -28,7 +28,7 @@
     },
     {
       "name": "ai-native-reinvention",
-      "description": "Redesign a legacy system or manual business as an agent-native product, then build, test and run it.",
+      "description": "Plan, build and verify a new product or a single feature, rethink legacy and manual work, or review a product decision.",
       "source": "./",
       "strict": false,
       "skills": [
